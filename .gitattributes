@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.aml binary
+*.efi binary
+*.png binary
+*.plist -text
+*.cmd text eol=crlf
+*.patch -text

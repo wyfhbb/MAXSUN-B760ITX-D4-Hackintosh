@@ -1,0 +1,150 @@
+--- a/OpenCorePkg/Platform/OpenCanopy/OcBootstrap.c
++++ b/OpenCorePkg/Platform/OpenCanopy/OcBootstrap.c
+@@ -7,6 +7,9 @@
+ 
+ #include <Library/OcMainLib.h>
+ #include <Uefi.h>
++#include <Guid/GlobalVariable.h>
++#include <Guid/OcVariable.h>
++#include <Library/BaseLib.h>
+ 
+ #include <Protocol/DevicePath.h>
+ #include <Protocol/LoadedImage.h>
+@@ -42,6 +45,39 @@
+ STATIC GUI_DRAWING_CONTEXT              mDrawContext;
+ STATIC EFI_CONSOLE_CONTROL_SCREEN_MODE  mPreviousMode;
+ 
++// Local policy for this machine's two normal entries. Linux.efi is an
++// OC tool and cannot be made the default using the standard BootOrder.
++#define LAST_OS_NAME  L"B760LastOS"
++#define LAST_MAC      1
++#define LAST_LINUX    2
++
++STATIC EFI_GUID  mLastOsGuid = OC_VENDOR_VARIABLE_GUID;
++STATIC BOOLEAN   mHasBootNext;
++
++STATIC
++UINT8
++NormalOs (
++  IN CONST OC_BOOT_ENTRY  *Entry
++  )
++{
++  if ((Entry == NULL) || Entry->IsAppleInstaller || Entry->IsExternal || Entry->IsFolder || Entry->IsCdrom) {
++    return 0;
++  }
++
++  if ((Entry->Type == OC_BOOT_APPLE_OS) && !Entry->IsCustom) {
++    return LAST_MAC;
++  }
++
++  if (  (Entry->Type == OC_BOOT_EXTERNAL_TOOL) && Entry->IsCustom && !Entry->IsBootEntryProtocol
++     && (Entry->Name != NULL) && (StrCmp (Entry->Name, L"Linux") == 0)
++     && (Entry->PathName != NULL) && (StrCmp (Entry->PathName, L"Linux.efi") == 0))
++  {
++    return LAST_LINUX;
++  }
++
++  return 0;
++}
++
+ STATIC
+ EFI_STATUS
+ OcShowMenuByOcEnter (
+@@ -99,6 +135,10 @@
+ {
+   EFI_STATUS  Status;
+   UINTN       Index;
++  UINTN       Size;
++  UINT8       Last;
++  UINT8       Choice;
++  BOOLEAN     Remember;
+ 
+   *ChosenBootEntry = NULL;
+   OcSetInitialCursorOffset ();
+@@ -125,6 +165,32 @@
+   }
+ 
+   mDrawContext.TimeOutSeconds = BootContext->PickerContext->TimeoutSeconds;
++
++  // Preserve one-shot, recovery, update and auxiliary boots. Leave the
++  // original selection alone if the requested operating system is absent.
++  Remember = !mHasBootNext && mGuiContext.HideAuxiliary && mGuiContext.PickerContext->AllowSetDefault
++             && (NormalOs (BootContext->DefaultEntry) != 0);
++  for (Index = 0; Remember && (Index < BootContext->BootEntryCount); ++Index) {
++    if (BootEntries[Index]->IsAppleInstaller) {
++      Remember = FALSE;
++    }
++  }
++
++  Last = 0;
++  if (Remember) {
++    Size   = sizeof (Last);
++    Status = gRT->GetVariable (LAST_OS_NAME, &mLastOsGuid, NULL, &Size, &Last);
++    if (EFI_ERROR (Status) || (Size != sizeof (Last)) || ((Last != LAST_MAC) && (Last != LAST_LINUX))) {
++      Last = 0;
++    }
++
++    for (Index = 0; Index < BootContext->BootEntryCount; ++Index) {
++      if (NormalOs (BootEntries[Index]) == ((Last == LAST_LINUX) ? LAST_LINUX : LAST_MAC)) {
++        BootContext->DefaultEntry = BootEntries[Index];
++        break;
++      }
++    }
++  }
+ 
+   Status = BootPickerViewInitialize (
+              &mDrawContext,
+@@ -191,6 +257,24 @@
+   GuiDrawLoop (&mDrawContext);
+   ASSERT (mGuiContext.BootEntry != NULL || mGuiContext.Refresh);
+ 
++  // Explicit input cancels the countdown. A timeout leaves it positive.
++  // Do not write on timeout, menu refresh or a repeat of the same choice.
++  if (Remember && !mGuiContext.Refresh && (mDrawContext.TimeOutSeconds == 0)) {
++    Choice = NormalOs (mGuiContext.BootEntry);
++    if ((Choice != 0) && (Choice != Last)) {
++      Status = gRT->SetVariable (
++                      LAST_OS_NAME,
++                      &mLastOsGuid,
++                      EFI_VARIABLE_NON_VOLATILE | EFI_VARIABLE_BOOTSERVICE_ACCESS | EFI_VARIABLE_RUNTIME_ACCESS,
++                      sizeof (Choice),
++                      &Choice
++                      );
++      if (EFI_ERROR (Status)) {
++        DEBUG ((DEBUG_WARN, "OCUI: Cannot remember OS - %r\n", Status));
++      }
++    }
++  }
++
+   //
+   // There are reasons to prefer not to perform this screen clear:
+   //  - If starting macOS, boot.efi performs the same screen clear to the same UI theme colour
+@@ -308,6 +392,9 @@
+   )
+ {
+   EFI_STATUS  Status;
++  EFI_GUID    GlobalGuid = EFI_GLOBAL_VARIABLE;
++  UINTN       Size;
++  UINT16      BootNext;
+ 
+   Status = InternalContextConstruct (&mGuiContext, Storage, Context);
+   if (EFI_ERROR (Status)) {
+@@ -316,6 +403,18 @@
+ 
+   Context->ShowMenu         = OcShowMenuByOc;
+   Context->RequestPrivilege = OcShowPasswordByOc;
++
++  // Capture this before OC scans and consumes BootNext. Any unexpected
++  // firmware error also defers to the stock OpenCore boot selection.
++  Size   = sizeof (BootNext);
++  Status = gRT->GetVariable (
++                  Context->CustomBootGuid ? OC_VENDOR_BOOT_NEXT_VARIABLE_NAME : EFI_BOOT_NEXT_VARIABLE_NAME,
++                  Context->CustomBootGuid ? &mLastOsGuid : &GlobalGuid,
++                  NULL,
++                  &Size,
++                  &BootNext
++                  );
++  mHasBootNext = Status != EFI_NOT_FOUND;
+ 
+   return EFI_SUCCESS;
+ }

@@ -1,0 +1,48 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 256" width="1120" height="256" role="img" aria-labelledby="title desc">
+  <title id="title">MAXSUN B760ITX D4 · macOS Tahoe 26</title>
+  <desc id="desc">OpenCore 1.0.8 for Intel Core i5-12490F, six performance cores, twelve threads, AMD Radeon RX 5500 XT.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2=".45">
+      <stop stop-color="#0a162b"/><stop offset=".64" stop-color="#0e2d43"/><stop offset="1" stop-color="#16515a"/>
+    </linearGradient>
+    <linearGradient id="cell" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#b5fff2"/><stop offset="1" stop-color="#59c7d2"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#acf5fa" opacity=".18"/></pattern>
+    <g id="leads" fill="none" stroke="#74d3d3" stroke-width="1.4" opacity=".7">
+      <path d="M-60 -83 v-25 l-35 -35 M-40 -83 v-78 M-20 -83 v-16 l-8 -8 v-54 M0 -83 v-68 M20 -83 v-16 l8 -8 v-54 M40 -83 v-78 M60 -83 v-25 l35 -35"/>
+      <circle cx="-60" cy="-108" r="2.8"/><circle cx="60" cy="-108" r="2.8"/>
+    </g>
+    <g id="core"><rect width="38" height="46" rx="6" fill="url(#cell)"/><path d="M8 11h22 M8 17h22 M8 35h13" stroke="#176771" stroke-width="2.3" opacity=".55"/></g>
+  </defs>
+  <rect width="1120" height="256" rx="18" fill="url(#sky)"/>
+  <path fill="url(#dots)" d="M635 0H1102q18 0 18 18v220q0 18-18 18H635z"/>
+  <g fill="none" stroke="#6dc8d8" opacity=".24">
+    <path d="M486 256 C692 200 608 90 816 0"/>
+    <path d="M497 256 C700 200 617 90 822 0"/>
+    <path d="M508 256 C708 200 626 90 828 0"/>
+    <path d="M519 256 C716 200 635 90 834 0"/>
+    <path d="M530 256 C724 200 644 90 840 0"/>
+    <path d="M541 256 C732 200 653 90 846 0"/>
+    <path d="M552 256 C740 200 662 90 852 0"/>
+    <path d="M563 256 C748 200 671 90 858 0"/>
+    <path d="M574 256 C756 200 680 90 864 0"/>
+    <path d="M585 256 C764 200 689 90 870 0"/>
+    <path d="M596 256 C772 200 698 90 876 0"/>
+    <path d="M607 256 C780 200 707 90 882 0"/>
+  </g>
+  <g transform="translate(896 128)">
+    <use xlink:href="#leads"/><use xlink:href="#leads" transform="rotate(90)"/><use xlink:href="#leads" transform="rotate(180)"/><use xlink:href="#leads" transform="rotate(270)"/>
+    <rect x="-88" y="-88" width="176" height="176" rx="18" fill="#0a293d" stroke="#81dcdd" stroke-width="2"/>
+    <rect x="-77" y="-77" width="154" height="154" rx="12" fill="#124256" stroke="#367987"/>
+    <use xlink:href="#core" x="-65" y="-55"/><use xlink:href="#core" x="-19" y="-55"/><use xlink:href="#core" x="27" y="-55"/>
+    <use xlink:href="#core" x="-65" y="-1"/><use xlink:href="#core" x="-19" y="-1"/><use xlink:href="#core" x="27" y="-1"/>
+    <rect x="-65" y="54" width="130" height="9" rx="3" fill="#529eae"/>
+  </g>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+    <text x="51" y="55" fill="#83e7d7" font-weight="700" font-size="17" letter-spacing="3">MAXSUN  /  TERMINATOR</text>
+    <text x="47" y="130" fill="#f4fbff" font-weight="700" font-size="72" letter-spacing="-2">B760ITX D4</text>
+    <text x="51" y="174" fill="#d1edf5" font-size="24" font-weight="500">Core i5-12490F  ·  Radeon RX 5500 XT</text>
+    <text x="51" y="218" fill="#8fd5dd" font-size="18" font-weight="600">macOS Tahoe 26   /   OpenCore 1.0.8</text>
+  </g>
+</svg>

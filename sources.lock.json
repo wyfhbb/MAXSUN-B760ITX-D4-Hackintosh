@@ -1,0 +1,221 @@
+{
+  "BTLEAdvFixup-0.9.13-Tahoe.zip": {
+    "files": {
+      "EFI/OC/Kexts/BTLEAdvFixup.kext/Contents/Info.plist": "BTLEAdvFixup.kext/Contents/Info.plist",
+      "EFI/OC/Kexts/BTLEAdvFixup.kext/Contents/MacOS/BTLEAdvFixup": "BTLEAdvFixup.kext/Contents/MacOS/BTLEAdvFixup"
+    },
+    "sha256": "1dfa5d337fa7f2b1a4845e6417c2211a6c89f9a520cf970eabeb7b99d5baca62",
+    "url": "https://github.com/retropineaple/ForbiddenItlwm/releases/download/v0.7.0-beta.4/BTLEAdvFixup-0.9.13-Tahoe.zip"
+  },
+  "BrcmPatchRAM-2.7.2-RELEASE.zip": {
+    "files": {
+      "EFI/OC/Kexts/BlueToolFixup.kext/Contents/Info.plist": "BlueToolFixup.kext/Contents/Info.plist",
+      "EFI/OC/Kexts/BlueToolFixup.kext/Contents/MacOS/BlueToolFixup": "BlueToolFixup.kext/Contents/MacOS/BlueToolFixup"
+    },
+    "sha256": "e1c1c55347526d031a8ae2fdd1f52efa3019161e497fb38e1cfa809752f8af21",
+    "url": "https://github.com/acidanthera/BrcmPatchRAM/releases/download/2.7.2/BrcmPatchRAM-2.7.2-RELEASE.zip"
+  },
+  "CPUFriend-1.3.0-RELEASE.zip": {
+    "files": {
+      "EFI/OC/Kexts/CPUFriend.kext/Contents/Info.plist": "CPUFriend.kext/Contents/Info.plist",
+      "EFI/OC/Kexts/CPUFriend.kext/Contents/MacOS/CPUFriend": "CPUFriend.kext/Contents/MacOS/CPUFriend"
+    },
+    "sha256": "37645d960f0b3c958cfd0a8a041160532267ec535c4979897123df89c7dbdcde",
+    "url": "https://github.com/acidanthera/CPUFriend/releases/download/1.3.0/CPUFriend-1.3.0-RELEASE.zip"
+  },
+  "ForbiddenItlwm-0.7.0-beta.4-Tahoe.zip": {
+    "files": {
+      "EFI/OC/Kexts/ForbiddenItlwm.kext/Contents/Info.plist": "ForbiddenItlwm.kext/Contents/Info.plist",
+      "EFI/OC/Kexts/ForbiddenItlwm.kext/Contents/MacOS/ForbiddenItlwm": "ForbiddenItlwm.kext/Contents/MacOS/ForbiddenItlwm"
+    },
+    "sha256": "62e6d50abc433e9ae453fc309e046ff63b8cce9452dada64915daddb5ce03fa8",
+    "url": "https://github.com/retropineaple/ForbiddenItlwm/releases/download/v0.7.0-beta.4/ForbiddenItlwm-0.7.0-beta.4-Tahoe.zip"
+  },
+  "IntelBluetooth-v2.4.0.zip": {
+    "files": {
+      "EFI/OC/Kexts/IntelBluetoothFirmware.kext/Contents/Info.plist": "IntelBluetoothFirmware.kext/Contents/Info.plist",
+      "EFI/OC/Kexts/IntelBluetoothFirmware.kext/Contents/MacOS/IntelBluetoothFirmware": "IntelBluetoothFirmware.kext/Contents/MacOS/IntelBluetoothFirmware"
+    },
+    "sha256": "78418daa11f620012fc53ba68cbd643c2642a45f2f96c594fd01aaf2bc68fe2b",
+    "url": "https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases/download/v2.4.0/IntelBluetooth-v2.4.0.zip"
+  },
+  "Lilu-1.7.2-RELEASE.zip": {
+    "files": {
+      "EFI/OC/Kexts/Lilu.kext/Contents/Info.plist": "Lilu.kext/Contents/Info.plist",
+      "EFI/OC/Kexts/Lilu.kext/Contents/MacOS/Lilu": "Lilu.kext/Contents/MacOS/Lilu"
+    },
+    "sha256": "53967d7dcfaab01023a33df2e969a89522f13d6654a6a56ac4711b62dabf3ab8",
+    "url": "https://github.com/acidanthera/Lilu/releases/download/1.7.2/Lilu-1.7.2-RELEASE.zip"
+  },
+  "LucyRTL8125Ethernet-V1.2.4.zip": {
+    "files": {
+      "EFI/OC/Kexts/LucyRTL8125Ethernet.kext/Contents/Info.plist": "LucyRTL8125Ethernet-V1.2.4/Release/LucyRTL8125Ethernet.kext/Contents/Info.plist",
+      "EFI/OC/Kexts/LucyRTL8125Ethernet.kext/Contents/MacOS/LucyRTL8125Ethernet": "LucyRTL8125Ethernet-V1.2.4/Release/LucyRTL8125Ethernet.kext/Contents/MacOS/LucyRTL8125Ethernet",
+      "EFI/OC/Kexts/LucyRTL8125Ethernet.kext/Contents/_CodeSignature/CodeResources": "LucyRTL8125Ethernet-V1.2.4/Release/LucyRTL8125Ethernet.kext/Contents/_CodeSignature/CodeResources"
+    },
+    "sha256": "a4e24a0246fff0bc059be4b832b7e4c800261364868632df2f38a2bf998e3956",
+    "url": "https://github.com/Mieze/LucyRTL8125Ethernet/releases/download/v1.2.4/LucyRTL8125Ethernet-V1.2.4.zip"
+  },
+  "NVMeFix-1.1.3-RELEASE.zip": {
+    "files": {
+      "EFI/OC/Kexts/NVMeFix.kext/Contents/Info.plist": "NVMeFix.kext/Contents/Info.plist",
+      "EFI/OC/Kexts/NVMeFix.kext/Contents/MacOS/NVMeFix": "NVMeFix.kext/Contents/MacOS/NVMeFix"
+    },
+    "sha256": "e1d5657ab7ac31f69771708f7b80bf218ab9aa0b8e4c4fe6ff943983037e3dfb",
+    "url": "https://github.com/acidanthera/NVMeFix/releases/download/1.1.3/NVMeFix-1.1.3-RELEASE.zip"
+  },
+  "OpenCore-1.0.8-RELEASE.zip": {
+    "files": {
+      "EFI/BOOT/BOOTX64.EFI": "X64/EFI/BOOT/BOOTx64.efi",
+      "EFI/OC/Drivers/OpenRuntime.efi": "X64/EFI/OC/Drivers/OpenRuntime.efi",
+      "EFI/OC/OpenCore.efi": "X64/EFI/OC/OpenCore.efi"
+    },
+    "sha256": "2011e8b7216ecb2645d97ea710df965947edd406846e92050b9bc4190be6d27b",
+    "url": "https://github.com/acidanthera/OpenCorePkg/releases/download/1.0.8/OpenCore-1.0.8-RELEASE.zip"
+  },
+  "RestrictEvents-1.1.6-RELEASE.zip": {
+    "files": {
+      "EFI/OC/Kexts/RestrictEvents.kext/Contents/Info.plist": "RestrictEvents.kext/Contents/Info.plist",
+      "EFI/OC/Kexts/RestrictEvents.kext/Contents/MacOS/RestrictEvents": "RestrictEvents.kext/Contents/MacOS/RestrictEvents"
+    },
+    "sha256": "98170dfae195ddd28b5d95e3f040125a13ca783bcb9bd1e5b8c588e217b14ee6",
+    "url": "https://github.com/acidanthera/RestrictEvents/releases/download/1.1.6/RestrictEvents-1.1.6-RELEASE.zip"
+  },
+  "SimpleHDA-Tahoe-v1.0.3-RELEASE.zip": {
+    "files": {
+      "EFI/OC/Kexts/SimpleHDA.kext/Contents/Info.plist": "SimpleHDA-Tahoe-v1.0.3-RELEASE/SimpleHDA.kext/Contents/Info.plist",
+      "EFI/OC/Kexts/SimpleHDA.kext/Contents/MacOS/SimpleHDA": "SimpleHDA-Tahoe-v1.0.3-RELEASE/SimpleHDA.kext/Contents/MacOS/SimpleHDA"
+    },
+    "sha256": "b7876d9dc18da056d9dd9467fc4a2efc6bc8b64daeccf6a023770096c0a8dc3e",
+    "url": "https://github.com/laobamac/SimpleHDA/releases/download/v1.0.3/SimpleHDA-Tahoe-v1.0.3-RELEASE.zip"
+  },
+  "UM480XT-release.zip": {
+    "files": {
+      "EFI/OC/Resources/Image/windows11/Apple.icns": "EFI/OC/Resources/Image/windows11/Apple.icns",
+      "EFI/OC/Resources/Image/windows11/AppleRecv.icns": "EFI/OC/Resources/Image/windows11/AppleRecv.icns",
+      "EFI/OC/Resources/Image/windows11/AppleTM.icns": "EFI/OC/Resources/Image/windows11/AppleTM.icns",
+      "EFI/OC/Resources/Image/windows11/Background.icns": "EFI/OC/Resources/Image/windows11/Background.icns",
+      "EFI/OC/Resources/Image/windows11/BtnFocus.icns": "EFI/OC/Resources/Image/windows11/BtnFocus.icns",
+      "EFI/OC/Resources/Image/windows11/Cursor.icns": "EFI/OC/Resources/Image/windows11/Cursor.icns",
+      "EFI/OC/Resources/Image/windows11/Dot.icns": "EFI/OC/Resources/Image/windows11/Dot.icns",
+      "EFI/OC/Resources/Image/windows11/Enter.icns": "EFI/OC/Resources/Image/windows11/Enter.icns",
+      "EFI/OC/Resources/Image/windows11/ExtAppleRecv.icns": "EFI/OC/Resources/Image/windows11/ExtAppleRecv.icns",
+      "EFI/OC/Resources/Image/windows11/ExtAppleTM.icns": "EFI/OC/Resources/Image/windows11/ExtAppleTM.icns",
+      "EFI/OC/Resources/Image/windows11/ExtHardDrive.icns": "EFI/OC/Resources/Image/windows11/ExtHardDrive.icns",
+      "EFI/OC/Resources/Image/windows11/HardDrive.icns": "EFI/OC/Resources/Image/windows11/HardDrive.icns",
+      "EFI/OC/Resources/Image/windows11/Left.icns": "EFI/OC/Resources/Image/windows11/Left.icns",
+      "EFI/OC/Resources/Image/windows11/Linux.icns": "EFI/OC/Resources/Image/windows11/Linux.icns",
+      "EFI/OC/Resources/Image/windows11/Lock.icns": "EFI/OC/Resources/Image/windows11/Lock.icns",
+      "EFI/OC/Resources/Image/windows11/ResetNVRAM.icns": "EFI/OC/Resources/Image/windows11/ResetNVRAM.icns",
+      "EFI/OC/Resources/Image/windows11/Restart.icns": "EFI/OC/Resources/Image/windows11/Restart.icns",
+      "EFI/OC/Resources/Image/windows11/Right.icns": "EFI/OC/Resources/Image/windows11/Right.icns",
+      "EFI/OC/Resources/Image/windows11/Selected.icns": "EFI/OC/Resources/Image/windows11/Selected.icns",
+      "EFI/OC/Resources/Image/windows11/Selector.icns": "EFI/OC/Resources/Image/windows11/Selector.icns",
+      "EFI/OC/Resources/Image/windows11/SetDefault.icns": "EFI/OC/Resources/Image/windows11/SetDefault.icns",
+      "EFI/OC/Resources/Image/windows11/Shell.icns": "EFI/OC/Resources/Image/windows11/Shell.icns",
+      "EFI/OC/Resources/Image/windows11/Shutdown.icns": "EFI/OC/Resources/Image/windows11/Shutdown.icns",
+      "EFI/OC/Resources/Image/windows11/Tool.icns": "EFI/OC/Resources/Image/windows11/Tool.icns",
+      "EFI/OC/Resources/Image/windows11/Windows.icns": "EFI/OC/Resources/Image/windows11/Windows.icns",
+      "EFI/OC/Resources/Image/windows11/Windows10.icns": "EFI/OC/Resources/Image/windows11/Windows10.icns",
+      "EFI/OC/Resources/Image/windows11/Windowsold.icns": "EFI/OC/Resources/Image/windows11/Windowsold.icns",
+      "EFI/OC/Resources/Image/windows11/password.icns": "EFI/OC/Resources/Image/windows11/password.icns"
+    },
+    "sha256": "0f17a5aa9e47c481b79e0c8409157f8a913356507dfbb5e0b35a1b84c44307f8",
+    "url": "https://github.com/wyfhbb/Minisforum-UM480XT-hackintosh/releases/download/1.0/EFI.zip"
+  },
+  "VirtualSMC-1.3.8-RELEASE.zip": {
+    "files": {
+      "EFI/OC/Kexts/SMCProcessor.kext/Contents/Info.plist": "Kexts/SMCProcessor.kext/Contents/Info.plist",
+      "EFI/OC/Kexts/SMCProcessor.kext/Contents/MacOS/SMCProcessor": "Kexts/SMCProcessor.kext/Contents/MacOS/SMCProcessor",
+      "EFI/OC/Kexts/VirtualSMC.kext/Contents/Info.plist": "Kexts/VirtualSMC.kext/Contents/Info.plist",
+      "EFI/OC/Kexts/VirtualSMC.kext/Contents/MacOS/VirtualSMC": "Kexts/VirtualSMC.kext/Contents/MacOS/VirtualSMC"
+    },
+    "sha256": "2e29a8aaf91b4eb0bcdf5913ed17e70f5cf76531122acd4132eff7813a54de8b",
+    "url": "https://github.com/acidanthera/VirtualSMC/releases/download/1.3.8/VirtualSMC-1.3.8-RELEASE.zip"
+  },
+  "WhateverGreen-1.7.1-RELEASE.zip": {
+    "files": {
+      "EFI/OC/Kexts/WhateverGreen.kext/Contents/Info.plist": "WhateverGreen.kext/Contents/Info.plist",
+      "EFI/OC/Kexts/WhateverGreen.kext/Contents/MacOS/WhateverGreen": "WhateverGreen.kext/Contents/MacOS/WhateverGreen"
+    },
+    "sha256": "1bfdd2d40290ecce237606db121cbc01d7041179f03394bd59660a2ed52e5c95",
+    "url": "https://github.com/acidanthera/WhateverGreen/releases/download/1.7.1/WhateverGreen-1.7.1-RELEASE.zip"
+  },
+  "mt86plus_9.10.binaries.zip": {
+    "files": {
+      "EFI/OC/Tools/Memtest86Plus.efi": "mt86p_910_x86_64"
+    },
+    "sha256": "a82fbb992639190fa489bf20b2aff79193616fa5ac4637efdc293f7d759f2a93",
+    "url": "https://www.memtest.org/download/v9.10/mt86plus_9.10.binaries.zip"
+  },
+  "ocbd.zip": {
+    "files": {
+      "EFI/OC/Drivers/HfsPlus.efi": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Drivers/HfsPlus.efi",
+      "EFI/OC/Resources/Font/Font_1x.bin": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Font/Font_1x.bin",
+      "EFI/OC/Resources/Font/Font_1x.png": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Font/Font_1x.png",
+      "EFI/OC/Resources/Font/Font_2x.bin": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Font/Font_2x.bin",
+      "EFI/OC/Resources/Font/Font_2x.png": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Font/Font_2x.png",
+      "EFI/OC/Resources/Font/Terminus.hex": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Font/Terminus.hex",
+      "EFI/OC/Resources/Font/TerminusCore.hex": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Font/TerminusCore.hex",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/AppleRecv.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/AppleRecv.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/AppleTM.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/AppleTM.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/BtnFocus.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/BtnFocus.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/Cursor.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/Cursor.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/Dot.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/Dot.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/Enter.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/Enter.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/ExtAppleRecv.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/ExtAppleRecv.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/ExtAppleTM.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/ExtAppleTM.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/ExtHardDrive.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/ExtHardDrive.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/FirmwareSettings.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/FirmwareSettings.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/HardDrive.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/HardDrive.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/Left.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/Left.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/Lock.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/Lock.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/NetworkBoot.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/NetworkBoot.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/OpticalDrive.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/OpticalDrive.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/Password.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/Password.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/Restart.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/Restart.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/Right.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/Right.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/SdCard.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/SdCard.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/Selected.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/Selected.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/Selector.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/Selector.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/SetDefault.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/SetDefault.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/Shell.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/Shell.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/ShutDown.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/ShutDown.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/Tool.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/Tool.icns",
+      "EFI/OC/Resources/Image/Acidanthera/GoldenGate/Windows.icns": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Image/Acidanthera/GoldenGate/Windows.icns",
+      "EFI/OC/Resources/Label/Apple.l2x": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/Apple.l2x",
+      "EFI/OC/Resources/Label/Apple.lbl": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/Apple.lbl",
+      "EFI/OC/Resources/Label/AppleRecv.l2x": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/AppleRecv.l2x",
+      "EFI/OC/Resources/Label/AppleRecv.lbl": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/AppleRecv.lbl",
+      "EFI/OC/Resources/Label/AppleTM.l2x": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/AppleTM.l2x",
+      "EFI/OC/Resources/Label/AppleTM.lbl": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/AppleTM.lbl",
+      "EFI/OC/Resources/Label/EFIBoot.l2x": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/EFIBoot.l2x",
+      "EFI/OC/Resources/Label/EFIBoot.lbl": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/EFIBoot.lbl",
+      "EFI/OC/Resources/Label/FirmwareSettings.l2x": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/FirmwareSettings.l2x",
+      "EFI/OC/Resources/Label/FirmwareSettings.lbl": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/FirmwareSettings.lbl",
+      "EFI/OC/Resources/Label/NetworkBoot.l2x": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/NetworkBoot.l2x",
+      "EFI/OC/Resources/Label/NetworkBoot.lbl": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/NetworkBoot.lbl",
+      "EFI/OC/Resources/Label/Other.l2x": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/Other.l2x",
+      "EFI/OC/Resources/Label/Other.lbl": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/Other.lbl",
+      "EFI/OC/Resources/Label/ResetNVRAM.l2x": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/ResetNVRAM.l2x",
+      "EFI/OC/Resources/Label/ResetNVRAM.lbl": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/ResetNVRAM.lbl",
+      "EFI/OC/Resources/Label/SIPDisabled.l2x": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/SIPDisabled.l2x",
+      "EFI/OC/Resources/Label/SIPDisabled.lbl": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/SIPDisabled.lbl",
+      "EFI/OC/Resources/Label/SIPEnabled.l2x": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/SIPEnabled.l2x",
+      "EFI/OC/Resources/Label/SIPEnabled.lbl": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/SIPEnabled.lbl",
+      "EFI/OC/Resources/Label/Shell.l2x": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/Shell.l2x",
+      "EFI/OC/Resources/Label/Shell.lbl": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/Shell.lbl",
+      "EFI/OC/Resources/Label/Tool.l2x": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/Tool.l2x",
+      "EFI/OC/Resources/Label/Tool.lbl": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/Tool.lbl",
+      "EFI/OC/Resources/Label/Windows.l2x": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/Windows.l2x",
+      "EFI/OC/Resources/Label/Windows.lbl": "OcBinaryData-c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7/Resources/Label/Windows.lbl"
+    },
+    "sha256": "174f77fe82168e8eb1a15cd56b788b85fcd4ad073972b2a90489055575a774e1",
+    "url": "https://codeload.github.com/acidanthera/OcBinaryData/zip/c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7"
+  },
+  "rkl.zip": {
+    "files": {},
+    "sha256": "16a019c6e8e06d9c85d5284966dd5036da02ccde43af4781e61588d7940aa257",
+    "url": "https://github.com/dortania/bugtracker/files/7691378/487281_CPUFriendDataProvider-RKL.zip"
+  }
+}
