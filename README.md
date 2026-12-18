@@ -2,55 +2,39 @@
 
 # 铭瑄终结者 B760ITX D4 黑苹果 EFI
 
-[**下载最新构建包**](https://github.com/wyfhbb/MAXSUN-B760ITX-D4-Hackintosh/releases/latest)　·　[首次安装](#首次安装)　·　[硬件状态](#硬件状态)　·　[USB 映射](#usb-映射)　·　[双系统](linux/README.md)　·　[驱动来源](THIRD_PARTY.md)
+[**⬇ 下载完整 EFI · v1.0.1**](https://github.com/wyfhbb/MAXSUN-B760ITX-D4-Hackintosh/releases/download/v1.0.1/MAXSUN-B760ITX-D4-Full-EFI-OC108-v1.0.1.zip)　·　[所有版本](https://github.com/wyfhbb/MAXSUN-B760ITX-D4-Hackintosh/releases)　·　[首次安装](#首次安装)　·　[硬件状态](#硬件状态)　·　[USB 映射](#usb-映射)　·　[已知问题](#已知问题)
 
 > [!WARNING]
-> **首次启动前务必洗三码。** 机型选 `MacPro7,1`。序列号、MLB、SystemUUID 和 ROM 在仓库里全部留空。
-> 首次安装用 `--new` 在本机生成，已有可用三码请用 `--reuse`。不要共用别人的三码，也不要公开生成后的配置。
->
-> **请复制构建后的 `dist/EFI`。** 仓库根目录的 `EFI` 是模板，不能直接启动。
+> **首次启动前务必洗三码，机型选 `MacPro7,1`。** 完整包已清空序列号、MLB、SystemUUID 和 ROM。请在 `EFI/OC/config.plist` 中填入自己的四项数据。已有稳定使用的同机型身份，升级时沿用原值。请勿公开填写后的配置。
 
 这套配置在铭瑄 MS-Terminator B760ITX D4 上安装并运行了 **macOS Tahoe 26.7.4（25G429）**。基于 OpenCore 1.0.8，针对 i5-12490F 的调频、背板 USB、AX211 和可选的 NixOS 双启动做了定制。
 
+## 启动主题
+
+![OpenCanopy 启动菜单，蓝白光环与水面倒影背景，中央并列 macOS 和 Linux 图标](assets/opencanopy.png)
+
+*OpenCanopy 在 QEMU 中的双系统测试截图。完整包已启用这套背景和图标。图中的 Linux 入口需要[按自己的磁盘单独配置](linux/README.md)。*
+
+主题沿用 [UM480XT 项目](https://github.com/wyfhbb/Minisforum-UM480XT-hackintosh/releases/tag/1.0) 的 `windows11` 资源。首次默认选中 macOS，之后记住上次选择。等待 30 秒自动启动，按空格可展开恢复等辅助项。
+
 ## 首次安装
 
-准备一只可用的 U 盘和一份现有 EFI 备份。下载 [Release](https://github.com/wyfhbb/MAXSUN-B760ITX-D4-Hackintosh/releases/latest) 中的构建包，解压到普通目录。在 Windows、macOS 或 Linux 的 x86-64 环境使用 Python 3.9 以上版本，无需安装 Python 第三方库。
+1. 下载上面的 **Full-EFI** 压缩包并解压。OpenCore、ACPI、15 个 kext、USB 定制和图形主题均已放好，**无需构建或运行脚本**。GitHub 自动生成的 `Source code` 和仓库根目录里的 `EFI` 仅供开发使用。
+2. 用 [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) 为 `MacPro7,1` 生成一组身份。用 [ProperTree](https://github.com/corpnewt/ProperTree) 打开解压后的 `EFI/OC/config.plist`，按下表填写 `PlatformInfo → Generic`，保存即可。无需再做 OC Snapshot。
+3. 备份原有 EFI。在测试 U 盘的 EFI 分区根目录放入整个 **`EFI` 文件夹**，确认路径为 `EFI/BOOT/BOOTX64.EFI`，避免多套一层。说明和许可文件留在电脑上即可。
+4. 全新安装需另备 [macOS 安装介质或恢复环境](https://dortania.github.io/OpenCore-Install-Guide/installer-guide/)。开机按 F11 选 U 盘的 UEFI 启动项，进 OpenCore 后按 **空格** 显示恢复项。已有系统可直接选 macOS。确认能独立启动后再迁移到硬盘，保留原有系统的引导文件。
 
-1. 找到**有线网卡的物理 MAC 地址**。Windows 用 `getmac /v`，macOS 用 `networksetup -listallhardwareports`，Linux 用 `ip link`。选板载 RTL8125 的地址，避开 Wi-Fi 随机地址和虚拟网卡。
-2. Windows 双击 `Build.cmd`，macOS 可在终端运行 `bash Build.command`。也可以在解压目录直接运行下方命令。提示时输入 MAC 地址，支持 12 位十六进制或带冒号、短横线的写法。
-3. 看到五份配置均显示 `ocvalidate OK` 后，将 **`dist/EFI` 整个目录**复制到测试 U 盘的 EFI 分区。检查路径为 `EFI/BOOT/BOOTX64.EFI`，避免多套一层 EFI。
-4. 另行准备 [Apple 恢复环境](https://dortania.github.io/OpenCore-Install-Guide/installer-guide/)。开机按 F11 选择 U 盘的 UEFI 启动项。在 OpenCore 菜单按 **空格**显示恢复环境。仅有引导文件时不会出现安装镜像。
-5. 安装期间保持默认的 Install 配置。进桌面并确认硬件正常后，将 `dist/Profiles/Daily.plist` 复制为测试 EFI 分区内的 `EFI/OC/config.plist`，再验证一次。确认能独立引导后再考虑迁移到硬盘。
+### 三码与 ROM
 
-```bash
-# Windows
-py -3 build.py --new
+| `PlatformInfo → Generic` | 类型 | 填写方法 |
+| --- | --- | --- |
+| `SystemProductName` | String | 保持 `MacPro7,1`，USBMap 按该机型匹配 |
+| `SystemSerialNumber` | String | GenSMBIOS 输出的 Serial |
+| `MLB` | String | 同一组的 Board Serial |
+| `SystemUUID` | String | 同一组的 SmUUID |
+| `ROM` | **Data** | 本机板载有线网卡的 MAC 地址，去掉分隔符，12 位十六进制，合计 6 字节 |
 
-# macOS / Linux
-python3 build.py --new
-```
-
-构建器按 [锁定清单](sources.lock.json) 下载上游文件并验证 SHA-256，首次约 120 MB。它只在本地整理文件，**不会分区、挂载磁盘、写主板启动项或重启**。仓库不含 macOS 安装镜像。
-
-### 三码与升级
-
-`--new` 调用 OpenCore 随附的 macserial 生成匹配的序列号和主板序列号，在本机生成 UUID，并把有线 MAC 转成 6 字节 ROM。五套配置共用这一组身份。生成工具不能保证序列号没有被真实设备使用，登录 Apple 账户前请按 [Dortania 的 iServices 指南](https://dortania.github.io/OpenCore-Post-Install/universal/iservices.html) 核对。
-
-| `PlatformInfo → Generic` | 内容 |
-| --- | --- |
-| `SystemProductName` | 保持 `MacPro7,1`，USBMap 也按该机型匹配 |
-| `SystemSerialNumber` | 系统序列号 |
-| `MLB` | 与序列号配套的主板序列号 |
-| `SystemUUID` | 这台设备独有、长期保留的 UUID |
-| `ROM` | 6 字节 Data，取自本机有线网卡 |
-
-已经有自己可用的 MacPro7,1 配置时，把旧文件放在仓库外，按实际路径替换下方的 `../old.plist`。工具只复用上述四个身份字段，保留新版的硬件设置。
-
-```bash
-python3 build.py --reuse ../old.plist --profile Daily --output dist-next
-```
-
-默认不覆盖已有目录。再次构建请用 `--output` 指定新目录。**升级、切换配置和排错时不要反复洗三码。** 使用其他 SMBIOS 的用户需要自行核对 CPU、USB 机型匹配和电源策略。
+有线网卡选 Realtek RTL8125，避开 Wi-Fi 随机地址和虚拟网卡。Windows 用 `getmac /v`，macOS 用 `networksetup -listallhardwareports`，Linux 用 `ip link`。**ROM 保持 Data 类型。** 登录 Apple 账户前请参考 [Dortania 的 iServices 指南](https://dortania.github.io/OpenCore-Post-Install/universal/iservices.html) 核对。升级时仅迁移自己的四项身份，保留新版的硬件设置。
 
 ## 硬件状态
 
@@ -74,7 +58,7 @@ python3 build.py --reuse ../old.plist --profile Daily --output dist-next
 
 - 使用 UEFI，关闭 CSM、Fast Boot、固件 Secure Boot 和 Re-Size BAR。SATA 使用 AHCI，建议启用 Above 4G Decoding 和 XHCI Hand-off。已有其他操作系统时，先确认其磁盘模式和启动要求。
 - 本板在恢复环境启动早期发生过写保护异常。实机保留 `EnableWriteUnprotector` 后通过该阶段。此项涉及固件写保护，见 [OpenCore 说明](https://github.com/acidanthera/OpenCorePkg/blob/1.0.8/Docs/Configuration.tex#L1621-L1634)。不要把这项经验直接套用到其他固件。
-- 配置保留 SIP，恢复镜像要求签名。安装器或恢复环境不显示时，先按空格，再检查镜像文件和分区。遇到启动错误，先用 Install 记录详细日志。保留可绕过 OpenCore 的原系统启动项。
+- 配置保留 SIP，恢复镜像要求签名。安装器或恢复环境不显示时，先按空格，再检查镜像文件和分区。需要查看启动过程时，可临时在已有的 `boot-args` 后追加 ` -v`。保留可绕过 OpenCore 的原系统启动项。
 
 ## USB 映射
 
@@ -104,23 +88,38 @@ python3 build.py --reuse ../old.plist --profile Daily --output dist-next
 
 日用版重启后，12 线程连续负载 60 秒，六核平均约 3.99 GHz。单线程短时采样最高约 4.51 GHz，未观察到标称的 4.60 GHz。以上是这一台机器的测量值。
 
-## 配置选择
+## 双系统与菜单
+
+完整包默认引导 macOS，不含绑定特定硬盘的 Linux 跳转程序。使用 NixOS 的 GRUB 2 时，按 [Linux 引导说明](linux/README.md) 用自己的 EFI 分区 FAT UUID 生成 `Linux.efi`，再把 `--linux Linux.efi` 传给构建器。重新构建也要带上该参数。
+
+定制 [OpenCanopy](picker/README.md) 在常规菜单等待 30 秒。尚无记录时优先 macOS，普通回车确认后记住所选系统。按键会取消本轮倒计时。安装器、辅助项和一次性启动保留上游逻辑。Linux 跳转和 macOS 启动均已在原机使用，双向记忆另经虚拟机验证。实机跨系统记忆仍待进一步验证。
+
+## 可选构建工具
+
+**已经下载完整 EFI 的用户可以跳过本节。** 完整包只有一份日用版 `EFI/OC/config.plist`。需要生成多份排错配置、添加 Linux 或复核上游文件时，可另行下载 [项目源码](https://github.com/wyfhbb/MAXSUN-B760ITX-D4-Hackintosh/archive/refs/tags/v1.0.1.zip)。
+
+在 x86-64 版 Windows、macOS 或 Linux 使用 Python 3.9 及以上版本。Windows 可双击 `Build.cmd`，macOS 可运行 `bash Build.command`，也可在源码目录运行以下命令。首次构建按 [锁定清单](sources.lock.json) 下载约 120 MB 的上游文件并验证 SHA-256。
+
+```bash
+# 新装时选一种，按提示输入有线网卡 MAC 地址
+py -3 build.py --new                 # Windows
+python3 build.py --new               # macOS / Linux
+
+# 已有自己的 MacPro7,1 配置时，改用这条命令复用身份
+python3 build.py --reuse ../old.plist --profile Daily --output dist-next
+```
+
+构建器只在本机整理文件。`--new` 使用 macserial 生成一对序列号，同时生成 UUID 并将网卡地址转为 ROM。五套配置共用这一组身份。默认输出目录是 `dist`，复制其中的 `EFI` 到测试盘。用 `--output` 指定其他目录时，路径也要相应调整。
 
 | 文件 | 适用场景 |
 | --- | --- |
-| `Install.plist` | 默认。保留详细启动日志、无线、蓝牙和声卡 |
-| `Daily.plist` | 日常使用，取消启动跑码 |
+| `Install.plist` | 构建器默认。保留详细启动日志、无线、蓝牙和声卡 |
+| `Daily.plist` | 完整 EFI 包使用此配置，关闭详细启动日志 |
 | `Update.plist` | 保留 Wi-Fi，暂停蓝牙相关扩展，升级前先测试 |
 | `Wired.plist` | 暂停 Wi-Fi 和蓝牙，使用有线网卡排错 |
 | `Rescue.plist` | 精简驱动，停用可选调频、音频、无线和部分图形扩展 |
 
 Install 与 Daily 对应实机成功启动的设置。另三份通过配置校验，未逐一实机启动。切换时只用**本次生成**的 `dist/Profiles` 文件，先备份原配置。
-
-### 双系统与菜单
-
-默认不添加其他人的 Linux 磁盘路径。使用 NixOS 的 GRUB 2 时，按 [Linux 引导说明](linux/README.md) 用自己的 EFI 分区 FAT UUID 生成 `Linux.efi`，再把 `--linux Linux.efi` 传给构建器。重新构建也要带上该参数。
-
-定制 [OpenCanopy](picker/README.md) 在常规菜单等待 30 秒。尚无记录时优先 macOS，普通回车确认后记住所选系统。按键会取消本轮倒计时。安装器、辅助项和一次性启动保留上游逻辑。Linux 跳转和 macOS 启动均已在原机使用，双向记忆另经虚拟机验证。实机跨系统记忆仍待进一步验证。
 
 ### 可选参数
 
@@ -141,6 +140,8 @@ Install 与 Daily 对应实机成功启动的设置。另三份通过配置校�
 ## 项目与许可
 
 [ACPI 源码](ACPI/) · [OpenCanopy 补丁及测试](picker/) · [驱动下载地址和 SHA-256](sources.lock.json) · [第三方说明](THIRD_PARTY.md)
+
+完整包的 `Licenses/` 目录附有第三方声明和来源。对应的部分上游源码单独列在 [Release](https://github.com/wyfhbb/MAXSUN-B760ITX-D4-Hackintosh/releases/tag/v1.0.1) 的 `Third-Party-Sources` 附件中，正常使用只下载 Full-EFI 即可。
 
 项目原创构建脚本和文档采用 [MIT](LICENSE)。OpenCore、配套资源、固件、内核扩展和其他上游材料保留各自许可。感谢 Acidanthera、Dortania、OpenIntelWireless 及各驱动维护者。
 
